@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mounika Busi | Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg2: #111118;
+    --bg3: #18181F;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #F0EFF8;
+    --muted: #8B8A99;
+    --accent: #7C6FFF;
+    --accent2: #A78BFA;
+    --accent-glow: rgba(124,111,255,0.15);
+    --green: #34D399;
+    --amber: #FBBF24;
+    --pink: #F472B6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500; padding: 7px 18px;
+    border: 0.5px solid var(--accent); border-radius: 6px;
+    color: var(--accent); text-decoration: none; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #fff; }
+
+  /* HERO */
+  #home {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-content { max-width: 680px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--accent2); background: rgba(124,111,255,0.1);
+    border: 0.5px solid rgba(124,111,255,0.25);
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  h1.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 0.5rem;
+  }
+  h1.hero-name span { color: var(--accent); }
+  .hero-role {
+    font-size: clamp(16px, 2.5vw, 22px); font-weight: 300;
+    color: var(--muted); letter-spacing: -0.3px; margin-bottom: 1.5rem;
+  }
+  .hero-role strong { color: var(--text); font-weight: 500; }
+  .hero-desc {
+    font-size: 15px; color: var(--muted); line-height: 1.8;
+    max-width: 540px; margin-bottom: 2.5rem;
+    border-left: 2px solid var(--accent); padding-left: 1rem;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary {
+    padding: 11px 24px; font-size: 14px; font-weight: 500;
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 8px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 11px 24px; font-size: 14px; font-weight: 500;
+    background: transparent; color: var(--text);
+    border: 0.5px solid var(--border2); border-radius: 8px;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-socials { display: flex; gap: 1rem; }
+  .social-link {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    padding: 7px 14px; border: 0.5px solid var(--border);
+    border-radius: 6px; transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--border2); color: var(--text); }
+  .social-link svg { width: 15px; height: 15px; fill: currentColor; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    padding-top: 2rem; border-top: 0.5px solid var(--border);
+  }
+  .stat-item .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); }
+  .stat-item .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION SHARED */
+  section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800; letter-spacing: -1px; color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .section-sub { font-size: 15px; color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .skill-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .skill-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; margin-bottom: 0.75rem;
+  }
+  .skill-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .skill-tags { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .skill-bar-wrap { margin-top: 10px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 2px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .proj-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .proj-card:hover { border-color: rgba(124,111,255,0.35); transform: translateY(-3px); }
+  .proj-img {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden;
+    position: relative; background: var(--bg2);
+  }
+  .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .proj-img-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+  .proj-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .proj-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+  .tool-badge {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.5px;
+    padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+  .badge-sql { background: rgba(52,211,153,0.12); color: #34D399; }
+  .badge-powerbi { background: rgba(251,191,36,0.12); color: #FBBF24; }
+  .badge-python { background: rgba(96,165,250,0.12); color: #60A5FA; }
+  .badge-excel { background: rgba(244,114,182,0.12); color: #F472B6; }
+  .proj-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+  .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; }
+  .proj-insights { margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid var(--border); }
+  .proj-insights-title { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .insight-row { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .insight-row::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+  .proj-footer { padding: 1rem 1.25rem; border-top: 0.5px solid var(--border); display: flex; justify-content: flex-end; }
+  .proj-link {
+    font-size: 12px; font-weight: 500; color: var(--accent);
+    text-decoration: none; display: flex; align-items: center; gap: 5px;
+    transition: gap 0.2s;
+  }
+  .proj-link:hover { gap: 8px; }
+
+  /* ABOUT */
+  #about { display: block; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  @media(max-width:700px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-cards { display: flex; flex-direction: column; gap: 10px; }
+  .about-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .about-card-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--accent-glow); border: 0.5px solid rgba(124,111,255,0.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 16px;
+  }
+  .about-card-label { font-size: 11px; color: var(--muted); }
+  .about-card-val { font-size: 14px; font-weight: 500; color: var(--text); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .contact-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    text-decoration: none; color: var(--text);
+    display: flex; flex-direction: column; gap: 0.75rem;
+    transition: all 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-glow);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-val { font-size: 14px; font-weight: 500; }
+  .contact-cta { font-size: 12px; color: var(--accent); margin-top: auto; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--muted);
+  }
+  footer span { color: var(--accent); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media(max-width:600px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+    #home { padding: 6rem 1.25rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Mounika<span>.</span>Busi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Busi_Mounika_Resume.pdf" target="_blank" class="nav-cta">Download CV</a>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="home">
+  <div class="hero-content fade-in">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Mounika<br><span>Busi</span></h1>
+    <p class="hero-role"><strong>Data Analyst</strong> — turning raw data into decisions</p>
+    <p class="hero-desc">
+      B.Tech CSE graduate from Hyderabad. I build end-to-end analytics solutions — SQL queries, Power BI dashboards, and Python pipelines — that help businesses understand what's actually happening in their data.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://github.com/mounikabusi" target="_blank" class="social-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/mounika-busi-041574254/" target="_blank" class="social-link">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Projects completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">SQL queries written</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Power BI dashboards</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7.78</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SKILLS -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="skills" class="fade-in">
+  <div class="section-eyebrow">What I work with</div>
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Tools and technologies I use to go from raw data to business decisions.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(52,211,153,0.1);color:#34D399">⚡</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-tags">CTEs · Window Functions · LAG · RANK · Moving Avg · Joins · Subqueries</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%;background:#34D399"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(251,191,36,0.1);color:#FBBF24">📊</div>
+      <div class="skill-name">Power BI</div>
+      <div class="skill-tags">DAX · KPI Cards · Slicers · Map Visuals · Data Modeling · Drill-down</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:68%;background:#FBBF24"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(96,165,250,0.1);color:#60A5FA">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-tags">Pandas · NumPy · Matplotlib · EDA · Data Cleaning · Crosstab</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:55%;background:#60A5FA"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(244,114,182,0.1);color:#F472B6">📋</div>
+      <div class="skill-name">Excel</div>
+      <div class="skill-tags">Pivot Tables · XLOOKUP · Power Query · Conditional Formatting</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%;background:#F472B6"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(167,139,250,0.1);color:#A78BFA">📈</div>
+      <div class="skill-name">Analytics</div>
+      <div class="skill-tags">Trend Analysis · Root Cause · Attrition Analysis · KPI Monitoring</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%;background:#A78BFA"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(52,211,153,0.1);color:#34D399">🔢</div>
+      <div class="skill-name">Statistics</div>
+      <div class="skill-tags">Descriptive Stats · Correlation · Hypothesis Testing · Sampling</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:58%;background:#34D399"></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROJECTS -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="projects" class="fade-in">
+  <div class="section-eyebrow">What I've built</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">End-to-end analytics projects — from raw data to dashboard-ready insights.</p>
+  <div class="projects-grid">
+
+    <!-- HR -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="images/hr.png" alt="HR Analysis Dashboard" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>👥</div>'">
+      </div>
+      <div class="proj-body">
+        <div class="proj-tools">
+          <span class="tool-badge badge-sql">SQL</span>
+          <span class="tool-badge badge-python">Python</span>
+          <span class="tool-badge badge-powerbi">Power BI</span>
+        </div>
+        <div class="proj-title">HR Attrition & Workforce Analytics</div>
+        <div class="proj-desc">Analyzed 1,470 employee records to uncover attrition drivers. Found overtime employees leave at 3× the rate of non-overtime staff (30.53% vs 10.44%). Built an 8-visual interactive dashboard for HR leadership.</div>
+        <div class="proj-insights">
+          <div class="proj-insights-title">Key findings</div>
+          <div class="insight-row">16.12% overall attrition rate identified</div>
+          <div class="insight-row">Sales Reps had the highest attrition rate</div>
+          <div class="insight-row">Overtime is the #1 attrition driver</div>
+        </div>
+      </div>
+      <div class="proj-footer">
+        <a href="https://github.com/mounikabusi/HR-Analytics-Dashboard" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+    </div>
+
+
+    <!-- Telecom Churn -->
+<div class="proj-card">
+  <div class="proj-img">
+    <img src="images/telecom.png" alt="Telecom Customer Churn Dashboard" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>📊</div>'">
+  </div>
+  <div class="proj-body">
+    <div class="proj-tools">
+       <span class="tool-badge badge-python">Python</span>
+      <span class="tool-badge badge-powerbi">Power BI</span>
+    </div>
+    <div class="proj-title">Telecom Customer Churn Analysis</div>
+    <div class="proj-desc">
+      Analyzed 7,043 telecom customer records to identify churn patterns and retention opportunities. Cleaned and transformed data using Python and SQL, then built an interactive Power BI dashboard to uncover key drivers of customer churn.
+    </div>
+    <div class="proj-insights">
+      <div class="proj-insights-title">Key findings</div>
+      <div class="insight-row">26.5% overall customer churn rate identified</div>
+      <div class="insight-row">Month-to-month contracts showed highest churn</div>
+      <div class="insight-row">Fiber optic customers churned more frequently</div>
+    </div>
+  </div>
+  <div class="proj-footer">
+    <a href="https://github.com/mounikabusi/Telecom_churn_analysis_using_python_and_powerBI" target="_blank" class="proj-link">
+      View on GitHub →
+    </a>
+  </div>
+</div>
+    <!-- SUPERSTORE -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="images/superstore.png" alt="Superstore Dashboard" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>🏪</div>'">
+      </div>
+      <div class="proj-body">
+        <div class="proj-tools">
+          <span class="tool-badge badge-sql">SQL</span>
+          <span class="tool-badge badge-excel">Excel</span>
+          <span class="tool-badge badge-powerbi">Power BI</span>
+        </div>
+        <div class="proj-title">Retail Sales Intelligence Dashboard</div>
+        <div class="proj-desc">Queried 2,000+ orders and $710K+ revenue across 4 regions and 17 sub-categories. Detected loss-making categories and ranked all products by profitability. Dashboard includes Bing Maps state-level bubble chart.</div>
+        <div class="proj-insights">
+          <div class="proj-insights-title">Key findings</div>
+          <div class="insight-row">West region led with $225.86K in sales</div>
+          <div class="insight-row">Consumer segment = 50.56% of revenue</div>
+          <div class="insight-row">13.03% overall profit margin tracked</div>
+        </div>
+      </div>
+      <div class="proj-footer">
+        <a href="https://github.com/mounikabusi/superstore_sales_analytics_sql_powerbi" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="images/pizza.png" alt="Pizza Sales Dashboard" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>🍕</div>'">
+      </div>
+      <div class="proj-body">
+        <div class="proj-tools">
+          <span class="tool-badge badge-sql">SQL</span>
+          <span class="tool-badge badge-powerbi">Power BI</span>
+        </div>
+        <div class="proj-title">Pizza Sales Performance Analytics</div>
+        <div class="proj-desc">Wrote 30+ SQL queries including 7-day moving average, LAG-based month-over-month growth rate, and partitioned RANK() CTEs. Segmented all products into High/Medium/Low performers using CASE WHEN revenue thresholds.</div>
+        <div class="proj-insights">
+          <div class="proj-insights-title">Key findings</div>
+          <div class="insight-row">Peak demand: 12–1 PM and 6–8 PM</div>
+          <div class="insight-row">Large size drove 45.78% of revenue</div>
+          <div class="insight-row">$70.40K total revenue across 1,792 orders</div>
+        </div>
+      </div>
+      <div class="proj-footer">
+        <a href="https://github.com/mounikabusi/pizza_sales_analysis_sql_powerBI" target="_blank" class="proj-link">View on GitHub →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ABOUT -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="about" class="fade-in">
+  <div class="section-eyebrow">Who I am</div>
+  <h2 class="section-title">About me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>B.Tech Computer Science graduate (2025)</strong> from Hyderabad with a specialization in Machine Learning. I discovered my interest in data analytics during my final year and went all in — teaching myself SQL, Power BI, Python, and statistics through real projects.</p>
+      <p>I'm not just interested in <strong>writing queries or building dashboards</strong> — I care about the business question behind the data. Why are employees leaving? Which region is underperforming? What time of day should you staff more people? That's the kind of thinking I bring to every project.</p>
+      <p>I'm actively looking for <strong>Data Analyst, Junior Analyst, or Reporting Analyst roles</strong> in Hyderabad (or remote). I learn fast, work independently, and I'm honest about what I know and what I'm still learning.</p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-card-icon">🎓</div>
+        <div>
+          <div class="about-card-label">Education</div>
+          <div class="about-card-val">B.Tech CSE · CGPA 7.75</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📍</div>
+        <div>
+          <div class="about-card-label">Location</div>
+          <div class="about-card-val">Hyderabad, India</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎯</div>
+        <div>
+          <div class="about-card-label">Open to</div>
+          <div class="about-card-val">Data Analyst · Junior Analyst · MIS</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📜</div>
+        <div>
+          <div class="about-card-label">Certifications</div>
+          <div class="about-card-val">Deloitte Analytics · Cisco Python</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CONTACT -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="contact" class="fade-in">
+  <div class="section-eyebrow">Let's connect</div>
+  <h2 class="section-title">Get in touch</h2>
+  <p class="section-sub">Open to data analyst roles, internships, and freelance analytics work. Reach out anytime.</p>
+  <div class="contact-grid">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mounikabusi1711@gmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">mounikabusi1711@gmail.com</div>
+      </div>
+      <div class="contact-cta">Send a message →</div>
+    </a>
+    <a href="https://www.linkedin.com/in/mounika-busi-041574254/" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">mounika-busi</div>
+      </div>
+      <div class="contact-cta">Connect →</div>
+    </a>
+    <a href="https://github.com/mounikabusi" target="_blank" class="contact-card">
+      <div class="contact-icon">💻</div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">mounikabusi</div>
+      </div>
+      <div class="contact-cta">Explore projects →</div>
+    </a>
+    <a href="Busi_Mounika_Resume.pdf" target="_blank" class="contact-card">
+      <div class="contact-icon">📄</div>
+      <div>
+        <div class="contact-label">Resume</div>
+        <div class="contact-val">Download PDF</div>
+      </div>
+      <div class="contact-cta">Download →</div>
+    </a>
+  </div>
+</section>
+</div>
+
+<footer>
+  Built by <span>Mounika Busi</span> · Data Analyst · Hyderabad 2025
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
