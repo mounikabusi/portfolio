@@ -5,28 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mounika Busi | Data Analyst</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0A0A0F;
-    --bg2: #111118;
-    --bg3: #18181F;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #F0EFF8;
-    --muted: #8B8A99;
-    --accent: #7C6FFF;
-    --accent2: #A78BFA;
-    --accent-glow: rgba(124,111,255,0.15);
-    --green: #34D399;
-    --amber: #FBBF24;
-    --pink: #F472B6;
-  }
+--bg: #07111F;
+--bg2: #0E1A2B;
+--bg3: #152338;
+
+--accent: #22D3EE;
+--accent2: #06B6D4;
+  --text: #F8FAFC;
+  --muted: #bec3ca;
+}
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
+    font-family: 'Manrope', sans-serif;
+   background:
+  radial-gradient(circle at 20% 20%, rgba(139,92,246,0.25), transparent 30%),
+  radial-gradient(circle at 80% 70%, rgba(59,130,246,0.18), transparent 35%),
+  #0B1020;
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
@@ -41,7 +39,7 @@
     backdrop-filter: blur(12px);
     border-bottom: 0.5px solid var(--border);
   }
-  .nav-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif;font-size: 18px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
   .nav-logo span { color: var(--accent); }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; }
@@ -65,13 +63,13 @@
     display: inline-flex; align-items: center; gap: 7px;
     font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
     color: var(--accent2); background: rgba(124,111,255,0.1);
-    border: 0.5px solid rgba(124,111,255,0.25);
+    border: 0.5px solid rgba(212, 211, 211, 0.25);
     padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem;
   }
   .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
   h1.hero-name {
-    font-family: 'Syne', sans-serif;
+   font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(42px, 6vw, 72px);
     font-weight: 800; line-height: 1.05;
     letter-spacing: -2px; margin-bottom: 0.5rem;
@@ -125,7 +123,7 @@
     color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;
   }
   .section-title {
-    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 42px);
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px);
     font-weight: 800; letter-spacing: -1px; color: var(--text);
     margin-bottom: 0.75rem;
   }
@@ -135,7 +133,7 @@
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
   .skill-card {
     background: var(--bg3); border: 0.5px solid var(--border);
-    border-radius: 12px; padding: 1.25rem;
+    border-radius: 20px; padding: 1.25rem;
     transition: border-color 0.2s, transform 0.2s;
   }
   .skill-card:hover { border-color: var(--border2); transform: translateY(-2px); }
@@ -153,11 +151,14 @@
   .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .proj-card {
     background: var(--bg3); border: 0.5px solid var(--border);
-    border-radius: 14px; overflow: hidden;
+    border-radius: 24px; overflow: hidden;
     transition: border-color 0.2s, transform 0.2s;
     display: flex; flex-direction: column;
   }
-  .proj-card:hover { border-color: rgba(124,111,255,0.35); transform: translateY(-3px); }
+  .proj-card:hover { .proj-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-8px);
+} }
   .proj-img {
     width: 100%; aspect-ratio: 16/9; overflow: hidden;
     position: relative; background: var(--bg2);
@@ -444,7 +445,37 @@
         <a href="https://github.com/mounikabusi/superstore_sales_analytics_sql_powerbi" target="_blank" class="proj-link">View on GitHub →</a>
       </div>
     </div>
+<!-- GLOBAL JOB MARKET -->
+<div class="proj-card">
+  <div class="proj-img">
+    <img src="images/global job data.png" alt="Global Job Market Dashboard" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>📊</div>'">
+  </div>
 
+  <div class="proj-body">
+    <div class="proj-tools">
+      <span class="tool-badge badge-excel">Excel</span>
+    </div>
+
+    <div class="proj-title">Global Job Market Analytics Dashboard</div>
+
+    <div class="proj-desc">
+      Built an interactive Excel dashboard using 500,000 global job records across 22 countries. Analyzed salary trends by occupation, education level, experience, company size, and work type using Pivot Tables, Pivot Charts, KPI cards, and slicers.
+    </div>
+
+    <div class="proj-insights">
+      <div class="proj-insights-title">Key findings</div>
+      <div class="insight-row">AI Engineers had the highest average salary at $252K</div>
+      <div class="insight-row">PhD holders earned the highest average salary ($244K)</div>
+      <div class="insight-row">Enterprise companies offered the highest compensation</div>
+    </div>
+  </div>
+
+  <div class="proj-footer">
+    <a href="https://github.com/mounikabusi/Global_job_data_market_dashboard_excel" target="_blank" class="proj-link">
+      View on GitHub →
+    </a>
+  </div>
+</div>
     <!-- PIZZA -->
     <div class="proj-card">
       <div class="proj-img">
